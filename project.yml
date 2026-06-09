@@ -1,0 +1,70 @@
+name: Gravit
+options:
+  bundleIdPrefix: kr.inuappcenter            # <사람 확인>
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: ko
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""                      # <사람 입력>
+    CODE_SIGN_STYLE: Automatic
+
+packages:
+  SnapshotTesting:
+    url: https://github.com/pointfreeco/swift-snapshot-testing
+    from: "1.17.0"
+  # Firebase 는 step-10(PUSH)에서 다시 추가:
+  # Firebase:
+  #   url: https://github.com/firebase/firebase-ios-sdk
+  #   from: "11.0.0"
+
+targets:
+  Gravit:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Core
+      - path: Shared
+      - path: Features
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Gravit
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: kr.inuappcenter.gravit   # <사람 확인>
+        GENERATE_INFOPLIST_FILE: NO
+    # step-10 에서 Firebase 의존성 추가:
+    # dependencies:
+    #   - package: Firebase
+    #     product: FirebaseMessaging
+
+  GravitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Gravit
+      - package: SnapshotTesting
+        product: SnapshotTesting
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: kr.inuappcenter.gravit.tests
+
+schemes:
+  Gravit:
+    build:
+      targets:
+        Gravit: all
+        GravitTests: [test]
+    test:
+      targets:
+        - GravitTests

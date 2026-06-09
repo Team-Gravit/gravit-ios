@@ -1,0 +1,24 @@
+{
+  "_meta": {
+    "project": "Gravit iOS",
+    "note": "진행의 유일한 권위 신호. 재개점 = checklist 의 가장 이른 비완료(TODO/IN_PROGRESS). IN_PROGRESS 는 정확히 1개. 게이트 red 를 green 으로 보고하지 않는다.",
+    "status_enum": ["TODO", "IN_PROGRESS", "COMPLETED", "SKIPPED", "manual-review"]
+  },
+  "checklist": [
+    { "id": "step-0:SCAFFOLD", "status": "TODO", "phase": "phase-0-scaffold", "note": "XcodeGen project.yml, 폴더(App/Core/Shared/Features), SPM 의존성, min iOS 18, 게이트/훅 배선, 빈 셸 빌드" },
+    { "id": "step-1:INFRA", "status": "TODO", "phase": "step-1-infra", "note": "네트워킹(URLSession+Codable+에러/페이징 정규화), 인증(Keychain·reissue 큐·ASWebAuthenticationSession), DS 토큰 골격, 공용 UI 4상태, 네비 라우터, FCM 등록 스캐폴드" },
+    { "id": "step-2:LOGIN", "status": "TODO", "phase": "step-2-login", "note": "소셜 3사(AuthCode) + Sign in with Apple 자리. 인증 게이트" },
+    { "id": "step-3:ONBOARDING", "status": "TODO", "phase": "step-3-screen", "note": "/api/v1/users/onboarding" },
+    { "id": "step-4:MAIN", "status": "TODO", "phase": "step-3-screen", "note": "/api/v1/users/main-page" },
+    { "id": "step-5:LEARNING", "status": "TODO", "phase": "step-3-screen", "note": "챕터→유닛→레슨→문제→결과저장 + CS노트·오답노트·북마크 (화면별 하위항목으로 전개, 한 번에 하나)" },
+    { "id": "step-6:MYPAGE", "status": "TODO", "phase": "step-3-screen", "note": "배너·요약·학습정보·이력" },
+    { "id": "step-7:SOCIAL", "status": "TODO", "phase": "step-3-screen", "note": "추천·검색·팔로우·피드·축하" },
+    { "id": "step-8:LEAGUE", "status": "TODO", "phase": "step-3-screen", "note": "리그 home·랭킹·히스토리" },
+    { "id": "step-9:NOTICE_REPORT", "status": "TODO", "phase": "step-3-screen", "note": "공지·신고·계정삭제(인앱 개시)·버전체크" },
+    { "id": "step-10:PUSH_DEEPLINK", "status": "TODO", "phase": "step-4-push", "note": "FCM NEW_CONTENT→유닛 딥링크 + 딥링크 전체(안드 코드 의존)" },
+    { "id": "step-11:QA", "status": "TODO", "phase": "step-5-qa", "note": "스냅샷·접근성·Dynamic Type·다크모드 전수" }
+  ],
+  "retry": {},
+  "manual_review": [],
+  "log": []
+}

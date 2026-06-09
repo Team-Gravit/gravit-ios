@@ -1,0 +1,6 @@
+# token-lint 제외 — DS 토큰 "정의" 파일만. (사용처는 토큰 API 경유해야 하므로 제외하지 않는다.)
+# 접미사 매칭. Figma 수령 후 DS-iOS 토큰 정의 파일을 여기에 추가.
+Core/DesignSystem/Color+Tokens.swift
+Core/DesignSystem/Spacing.swift
+Core/DesignSystem/Typography.swift
+Core/DesignSystem/Radius.swift
